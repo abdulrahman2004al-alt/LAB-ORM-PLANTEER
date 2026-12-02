@@ -32,18 +32,7 @@
 
     <div class="plant-grid">
         {% for plant in plants %}
-            <article class="plant-card">
-                <a href="/plants/{{ plant.id }}/detail/">
-                    {% if plant.image %}
-                        <img src="{{ plant.image.url }}" alt="{{ plant.name }}">
-                    {% endif %}
-
-                    <h2>{{ plant.name }}</h2>
-                </a>
-
-                <p>{{ plant.about|truncatewords:15 }}</p>
-                <p>{{ plant.get_category_display }}</p>
-            </article>
+           {% include "plants/partials/plant_card.html" with plant=plant %}
         {% empty %}
             <p>No plants have been added yet.</p>
         {% endfor %}

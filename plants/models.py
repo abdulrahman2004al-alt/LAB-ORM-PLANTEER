@@ -17,6 +17,11 @@ class Plant(models.Model):
     )
     is_edible = models.BooleanField()
     created_at = models.DateTimeField(auto_now_add=True)
+    countries = models.ManyToManyField(
+        "Country",
+        related_name="plants",
+        blank=True
+    )
 
 
 class Comment(models.Model):
@@ -28,3 +33,10 @@ class Comment(models.Model):
     full_name = models.CharField(max_length=100)
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
+
+class Country(models.Model):
+    name = models.CharField(max_length=100)
+    flag = models.ImageField(upload_to="countries/", blank=True, null=True)
+
+    def __str__(self):
+        return self.name

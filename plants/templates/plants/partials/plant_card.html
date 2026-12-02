@@ -1,0 +1,22 @@
+<article class="plant-card">
+    <a href="{% url 'plant_detail' plant.id %}">
+        {% if plant.image %}
+            <img src="{{ plant.image.url }}" alt="{{ plant.name }}">
+        {% endif %}
+        <h2 dir="rtl">{{ plant.name }}</h2>
+    </a>
+
+    <p class="plant-description" dir="rtl">
+        {{ plant.about|truncatewords:15 }}
+    </p>
+
+    <p>{{ plant.get_category_display }}</p>
+
+    <p>
+        {% if plant.is_edible %}
+            Edible
+        {% else %}
+            Not edible
+        {% endif %}
+    </p>
+</article>

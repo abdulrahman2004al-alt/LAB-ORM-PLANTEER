@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import CommentForm, PlantForm
-from .models import Plant
+from .models import Country, Plant
 
 
 def all_plants(request):
@@ -9,6 +9,7 @@ def all_plants(request):
 
     category = request.GET.get("category")
     is_edible = request.GET.get("is_edible")
+    selected_country = request.GET.get("country", "")
 
     if category:
         plants = plants.filter(category=category)
@@ -18,10 +19,25 @@ def all_plants(request):
     elif is_edible == "false":
         plants = plants.filter(is_edible=False)
 
+    if selected_country:
+        plants = plants.filter(countries__id=selected_country).distinct()
+
+    countries = Country.objects.all().order_by("name")
+
     return render(request, "plants/all_plants.html", {
         "plants": plants,
+        "countries": countries,
         "selected_category": category or "",
         "selected_is_edible": is_edible or "",
+        "selected_country": selected_country,
+    })
+def country_plants(request, country_id):
+    country = get_object_or_404(Country, id=country_id)
+    plants = country.plants.all()
+
+    return render(request, "plants/country_plants.html", {
+        "country": country,
+        "plants": plants,
     })
 
 
